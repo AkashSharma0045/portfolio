@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Akash Kumar Sharma | Data Analyst</title>
+  <meta name="description" content="Portfolio of Akash Kumar Sharma, a Data Analyst skilled in SQL, Python, Excel and Power BI." />
+  <meta name="theme-color" content="#0f172a" />
+  <meta property="og:title" content="Akash Kumar Sharma | Data Analyst" />
+  <meta property="og:description" content="Turning raw data into clear decisions with SQL, Python, Excel and Power BI." />
+  <meta property="og:type" content="website" />
+  <style>
+    :root {
+      --bg: #f8fafc; --surface: #ffffff; --text: #0f172a; --muted: #475569;
+      --border: #e2e8f0; --accent: #4f46e5; --accent2: #06b6d4; --shadow: 0 8px 30px rgba(15,23,42,.08);
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120; --surface: #111a2e; --text: #e5e7eb; --muted: #94a3b8;
+      --border: #1f2a44; --accent: #818cf8; --accent2: #22d3ee; --shadow: 0 8px 30px rgba(0,0,0,.35);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.65;
+      transition: background .3s, color .3s;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1080px, 92%); margin: 0 auto; }
+    section { padding: 88px 0; }
+    h2 { font-size: 1.9rem; margin-bottom: 8px; letter-spacing: -.01em; }
+    .sub { color: var(--muted); margin-bottom: 36px; }
+    .grad { background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+    /* Nav */
+    header { position: sticky; top: 0; z-index: 50; backdrop-filter: blur(12px); background: color-mix(in srgb, var(--bg) 80%, transparent); border-bottom: 1px solid var(--border); }
+    nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .logo { font-weight: 800; font-size: 1.1rem; }
+    .links { display: flex; gap: 22px; align-items: center; font-size: .95rem; }
+    .links a { color: var(--muted); transition: color .2s; }
+    .links a:hover { color: var(--accent); }
+    .toggle { border: 1px solid var(--border); background: var(--surface); color: var(--text); width: 38px; height: 38px; border-radius: 50%; cursor: pointer; font-size: 1rem; }
+
+    /* Hero */
+    .hero { padding: 110px 0 90px; }
+    .hero-grid { display: grid; grid-template-columns: 1.3fr .9fr; gap: 48px; align-items: center; }
+    .badge { display: inline-block; padding: 6px 14px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); font-size: .85rem; color: var(--muted); margin-bottom: 20px; }
+    .badge::before { content: ""; display: inline-block; width: 8px; height: 8px; background: #22c55e; border-radius: 50%; margin-right: 8px; }
+    .hero h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.1; letter-spacing: -.02em; margin-bottom: 18px; }
+    .hero p { color: var(--muted); font-size: 1.1rem; max-width: 56ch; margin-bottom: 30px; }
+    .btns { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn { padding: 12px 24px; border-radius: 10px; font-weight: 600; border: 1px solid var(--border); background: var(--surface); transition: transform .2s, box-shadow .2s; display: inline-block; }
+    .btn:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+    .btn.primary { background: linear-gradient(90deg, var(--accent), var(--accent2)); color: #fff; border: none; }
+    .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .stat { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px; box-shadow: var(--shadow); }
+    .stat b { display: block; font-size: 1.6rem; }
+    .stat span { color: var(--muted); font-size: .9rem; }
+
+    /* Cards */
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 26px; box-shadow: var(--shadow); }
+    .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 22px; }
+
+    /* Skills */
+    .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; }
+    .skill h3 { margin-bottom: 14px; font-size: 1.05rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip { padding: 6px 13px; border-radius: 999px; font-size: .85rem; background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent); }
+
+    /* Timeline */
+    .timeline { border-left: 2px solid var(--border); padding-left: 28px; display: grid; gap: 30px; }
+    .item { position: relative; }
+    .item::before { content: ""; position: absolute; left: -37px; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--bg); }
+    .item small { color: var(--accent); font-weight: 600; }
+    .item h3 { margin: 4px 0; }
+    .item p { color: var(--muted); }
+
+    /* Projects */
+    .project { display: flex; flex-direction: column; gap: 12px; transition: transform .25s; }
+    .project:hover { transform: translateY(-5px); }
+    .project .tag { font-size: .78rem; color: var(--accent2); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+    .project p { color: var(--muted); font-size: .95rem; }
+    .project .plinks { margin-top: auto; display: flex; gap: 16px; font-weight: 600; font-size: .92rem; }
+    .project .plinks a { color: var(--accent); }
+    .project .plinks a:hover { text-decoration: underline; }
+
+    /* Contact */
+    .contact { text-align: center; }
+    .contact p { color: var(--muted); max-width: 52ch; margin: 0 auto 28px; }
+    footer { text-align: center; padding: 28px 0; color: var(--muted); font-size: .88rem; border-top: 1px solid var(--border); }
+
+    /* Reveal */
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s, transform .7s; }
+    .reveal.show { opacity: 1; transform: none; }
+
+    @media (max-width: 800px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .links a.hide-sm { display: none; }
+      section { padding: 64px 0; }
+    }
+    @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <a href="#home" class="logo">Akash<span class="grad">.</span>data</a>
+      <div class="links">
+        <a href="#about" class="hide-sm">About</a>
+        <a href="#skills" class="hide-sm">Skills</a>
+        <a href="#experience" class="hide-sm">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+        <button class="toggle" id="themeBtn" aria-label="Toggle dark mode">🌙</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div>
+        <span class="badge">Open to Data Analyst roles</span>
+        <h1>Hi, I'm Akash Kumar Sharma.<br /><span class="grad">I turn data into decisions.</span></h1>
+        <p>Data Analyst with hands-on experience in SQL, Python, Excel and Power BI, plus web development skills (HTML, CSS, JavaScript, React). I clean messy data, find the patterns that matter, and present them as clear dashboards and insights.</p>
+        <div class="btns">
+          <a class="btn primary" href="#projects">View Projects</a>
+          <!-- Put your resume PDF in the same folder and keep this file name -->
+          <a class="btn" href="Akash_Kumar_Sharma_Resume.pdf" target="_blank" rel="noopener">Download Resume</a>
+          <a class="btn" href="https://github.com/AkashSharma0045" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat"><b class="grad">SQL</b><span>Queries &amp; analysis</span></div>
+        <div class="stat"><b class="grad">Python</b><span>Cleaning &amp; EDA</span></div>
+        <div class="stat"><b class="grad">Power BI</b><span>Dashboards</span></div>
+        <div class="stat"><b class="grad">Excel</b><span>Reports &amp; models</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container reveal">
+      <h2>About me</h2>
+      <p class="sub">A quick introduction</p>
+      <div class="card">
+        <p>I'm a Computer Science graduate (B.Tech, 2024) who enjoys working with data end to end: pulling it with SQL, cleaning and exploring it in Python, and telling the story through Power BI and Excel. I did hands-on industrial training as a Junior Data Analyst, and I'm now looking for a role where I can keep learning and add real business value with data.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="container reveal">
+      <h2>Skills</h2>
+      <p class="sub">Tools I use to work with data</p>
+      <div class="skills">
+        <div class="card skill">
+          <h3>Data &amp; Analysis</h3>
+          <div class="chips"><span class="chip">SQL</span><span class="chip">Python</span><span class="chip">Data Cleaning</span><span class="chip">EDA</span></div>
+        </div>
+        <div class="card skill">
+          <h3>Visualization &amp; Reporting</h3>
+          <div class="chips"><span class="chip">Power BI</span><span class="chip">Excel</span><span class="chip">Dashboards</span></div>
+        </div>
+        <div class="card skill">
+          <h3>Web Development</h3>
+          <div class="chips"><span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">JavaScript</span><span class="chip">React</span><span class="chip">Tailwind CSS</span><span class="chip">Responsive Design</span><span class="chip">REST APIs</span></div>
+        </div>
+        <div class="card skill">
+          <h3>Tools</h3>
+          <div class="chips"><span class="chip">Git &amp; GitHub</span><span class="chip">VS Code</span><span class="chip">Jupyter Notebook</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE & EDUCATION -->
+  <section id="experience">
+    <div class="container reveal">
+      <h2>Experience &amp; Education</h2>
+      <p class="sub">Where I've worked and studied</p>
+      <div class="timeline">
+        <div class="item">
+          <small>Jul 2023 – Nov 2023</small>
+          <h3>Junior Data Analyst (Industrial Training)</h3>
+          <p>JSpider, Bangalore. Hands-on training in data analysis tools and real-world datasets.</p>
+        </div>
+        <div class="item">
+          <small>Graduated 2024</small>
+          <h3>B.Tech, Computer Science</h3>
+          <p>BGIET College, Sangrur.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="container reveal">
+      <h2>Projects</h2>
+      <p class="sub">Selected work from my GitHub</p>
+      <div class="grid3">
+
+        <article class="card project">
+          <span class="tag">Python · SQL · Power BI</span>
+          <h3>Job Market Radar</h3>
+          <p>Finds the most in-demand data analyst skills from job postings and highlights skill gaps. Exports Power BI-ready CSV files, with sample data included.</p>
+          <div class="plinks"><a href="https://github.com/AkashSharma0045/job-market-radar" target="_blank" rel="noopener">Code ↗</a></div>
+        </article>
+
+        <article class="card project">
+          <span class="tag">SQL · Python · Analysis</span>
+          <h3>Retail Sales Analysis</h3>
+          <p>Sales analysis with SQL and Python covering revenue trends, profit by category, the impact of discounts, and RFM customer segmentation.</p>
+          <div class="plinks"><a href="https://github.com/AkashSharma0045/retail-sales-analysis" target="_blank" rel="noopener">Code ↗</a></div>
+        </article>
+
+        <article class="card project">
+          <span class="tag">Python · pandas · CLI</span>
+          <h3>HR Attrition Analyzer</h3>
+          <p>A command-line tool built with pandas that analyses employee attrition. Includes a synthetic data generator and automated reports. MIT licensed.</p>
+          <div class="plinks"><a href="https://github.com/AkashSharma0045/hr-attrition-analyzer" target="_blank" rel="noopener">Code ↗</a></div>
+        </article>
+
+        <article class="card project">
+          <span class="tag">HTML · Web App</span>
+          <h3>Gym Desk</h3>
+          <p>A front-desk gym management app to handle members, renewals, payments, check-ins, classes and trainers in one place.</p>
+          <div class="plinks"><a href="https://github.com/AkashSharma0045/Gym-Desk" target="_blank" rel="noopener">Code ↗</a></div>
+        </article>
+
+      </div>
+      <p style="margin-top:28px;text-align:center"><a class="btn" href="https://github.com/AkashSharma0045?tab=repositories" target="_blank" rel="noopener">See all repositories on GitHub ↗</a></p>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <div class="container reveal">
+      <h2>Let's work together</h2>
+      <p>I'm open to data analyst opportunities. If you have a role or a project in mind, I'd love to hear from you.</p>
+      <p style="margin-bottom:18px"><strong>Email:</strong> <a href="mailto:sharmaakashkumar213@gmail.com" style="color:var(--accent)">sharmaakashkumar213@gmail.com</a></p>
+      <div class="btns" style="justify-content:center">
+        <a class="btn primary" href="mailto:sharmaakashkumar213@gmail.com">Email me</a>
+        <a class="btn" href="https://github.com/AkashSharma0045" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>© <span id="year"></span> Akash Kumar Sharma · <a href="mailto:sharmaakashkumar213@gmail.com">sharmaakashkumar213@gmail.com</a> · Built with HTML, CSS and JavaScript.</footer>
+
+<script>
+  // Theme: remember choice, else follow system
+  const root = document.documentElement;
+  const btn = document.getElementById('themeBtn');
+  let saved = null;
+  try { saved = localStorage.getItem('theme'); } catch (e) {}
+  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  setTheme(saved || (prefersDark ? 'dark' : 'light'));
+  function setTheme(t) {
+    root.setAttribute('data-theme', t);
+    btn.textContent = t === 'dark' ? '☀️' : '🌙';
+  }
+  btn.addEventListener('click', () => {
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    setTheme(next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+  });
+
+  // Scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
