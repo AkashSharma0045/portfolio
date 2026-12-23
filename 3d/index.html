@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>body{margin:0}*{box-sizing:border-box}</style>
+<title>Akash Kumar Sharma</title>
+<meta name="claude:search" content="3D portfolio and resume site for Akash Kumar Sharma, a data analyst. Drag a rotating 3D skill globe, then read experience, projects, education and contact details. Dark navy with amber accent.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Manrope:wght@400;600&display=swap">
+<style>
+/* Layout: hero text beside a draggable 3D skill globe, then single-column record */
+:root{--bg:#0b1020;--fg:#eef1fb;--muted:#9aa3c0;--line:#27304f;--accent:#ffb547;--data:#5ee0d0;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.65 Manrope,system-ui,sans-serif}
+.wrap{max-width:1040px;margin:auto;padding-block:32px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:Unbounded,system-ui,sans-serif;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.1rem,8vw,4rem);font-weight:800}
+h1 span{color:var(--accent)}
+h2{font-size:1.4rem;margin-bottom:20px}
+h3{font-size:1rem;font-weight:500}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:24px;align-items:center}
+.hero>*{min-width:0}
+.lead{font-size:1.1rem;color:var(--muted);max-width:44ch}
+.stage{aspect-ratio:1;width:100%;max-width:480px;margin:auto;touch-action:pan-y;cursor:grab}
+.stage canvas{display:block}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{font:600 .95rem Manrope,system-ui,sans-serif;padding:11px 18px;border-radius:999px;border:1px solid var(--accent);color:var(--fg);background:none;text-decoration:none;cursor:pointer}
+.btn.main{background:var(--accent);color:var(--bg)}
+a{color:var(--data)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--data);outline-offset:3px}
+section{margin-top:64px;border-top:1px solid var(--line);padding-top:32px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}
+.card{border:1px solid var(--line);border-radius:14px;padding:20px;transition:transform .2s;transform-style:preserve-3d}
+.card p{color:var(--muted);margin:8px 0}
+.row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding-block:14px}
+.row span{color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips span{border:1px solid var(--line);border-radius:8px;padding:6px 14px}
+.shapes{justify-content:center;margin-top:8px}
+.shapes .btn{padding:6px 14px;border-color:var(--line)}
+.shapes .btn[aria-pressed="true"]{border-color:var(--data);color:var(--data)}
+pre{margin:16px 0 0;padding:16px;border:1px solid var(--line);border-radius:12px;overflow-x:auto;font:14px/1.6 ui-monospace,monospace;color:var(--data);min-height:7em}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
+.kpis div{border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--muted);font-size:.8rem}
+.kpis b{display:block;color:var(--fg);font:800 clamp(1rem,4.5vw,1.6rem) Unbounded,system-ui,sans-serif}
+.bar{display:grid;grid-template-columns:90px 1fr 56px;gap:10px;align-items:center;margin-block:8px;font-variant-numeric:tabular-nums}
+.bar i{display:block;height:18px;background:var(--data);border-radius:4px;transition:width .5s}
+.tag{color:var(--accent);font-size:.85rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div>
+    <h1>Akash Kumar Sharma<br><span>Data Analyst</span></h1>
+    <p class="lead">Data analyst jo numbers ko faisle mein badalta hai. SQL se data nikalna, Python se saaf karna, Power BI se dikhana, aur web par pesh karna.</p>
+    <div class="btns"><a class="btn main" href="#demo">Dashboard dekhiye</a><a class="btn" href="#contact">Hire me</a></div>
+  </div>
+  <div><div id="stage" class="stage" role="img" aria-label="3D skills: SQL, Python, Excel, Power BI, JavaScript, HTML, CSS"></div>
+  <div class="btns shapes" id="shapes"><button class="btn" data-s="0" aria-pressed="true">Globe</button><button class="btn" data-s="1" aria-pressed="false">Bar chart</button><button class="btn" data-s="2" aria-pressed="false">Data wave</button></div></div>
+</header>
+
+<section id="demo"><h2>Live dashboard demo</h2>
+  <p class="tag">Ye demo sample data par bana hai, kisi asli company ka data nahi.</p>
+  <div class="btns" id="filters"><button class="btn main" data-m="0">Poora quarter</button><button class="btn" data-m="1">Month 1</button><button class="btn" data-m="2">Month 2</button><button class="btn" data-m="3">Month 3</button></div>
+  <div class="kpis"><div>Sales<b id="k1"></b></div><div>Orders<b id="k2"></b></div><div>Avg order<b id="k3"></b></div></div>
+  <div id="bars"></div>
+  <pre id="sql"></pre>
+</section>
+
+<section><h2>Mujhse query karke poochiye</h2>
+  <div class="btns" id="queries"><button class="btn" data-q="skills">Skills</button><button class="btn" data-q="exp">Experience</button><button class="btn" data-q="hire">Hire?</button></div>
+  <pre id="out" aria-live="polite">-- upar koi button dabaiye</pre>
+</section>
+
+<section><h2>Data analyst skills</h2>
+  <div class="grid">
+    <div class="card"><h3>SQL</h3><p>Database se sahi data nikalna, filter, join aur summary.</p></div>
+    <div class="card"><h3>Python</h3><p>Data saaf karna aur analysis karna.</p></div>
+    <div class="card"><h3>Power BI</h3><p>Dashboard aur reports banana.</p></div>
+    <div class="card"><h3>Excel</h3><p>Data ko jaldi jaanchna aur report taiyar karna.</p></div>
+  </div>
+  <p class="tag">Saath mein: HTML, CSS, JavaScript</p>
+</section>
+
+<section id="projects"><h2>Projects</h2>
+  <div class="grid">
+    <div class="card"><h3>Job Market Radar</h3><p>Job postings se sabse zyada maangi jaane wali data analyst skills nikalta hai.</p><a href="https://github.com/AkashSharma0045/job-market-radar" target="_blank" rel="noopener">GitHub par dekhein</a></div>
+    <div class="card"><h3>Retail Sales Analysis</h3><p>SQL aur Python se revenue trends, category profit, discount ka asar aur RFM segmentation.</p><a href="https://github.com/AkashSharma0045/retail-sales-analysis" target="_blank" rel="noopener">GitHub par dekhein</a></div>
+    <div class="card"><h3>HR Attrition Analyzer</h3><p>pandas se employee attrition analyse karne wala command-line tool.</p><a href="https://github.com/AkashSharma0045/hr-attrition-analyzer" target="_blank" rel="noopener">GitHub par dekhein</a></div>
+  </div>
+</section>
+
+<section><h2>Experience</h2>
+  <div class="row"><div><h3>Junior Data Analyst (industrial training)</h3><span>JSpider, Bangalore</span></div><span>Jul – Nov 2023</span></div>
+</section>
+
+<section><h2>Education</h2>
+  <div class="row"><div><h3>B.Tech, Computer Science</h3><span>BGIET College, Sangrur</span></div><span>2024</span></div>
+</section>
+
+<section id="contact"><h2>Baat karte hain</h2>
+  <p>sharmaakashkumar213@gmail.com</p>
+  <div class="btns"><button class="btn main" id="copy">Email copy karein</button><a class="btn" href="https://github.com/AkashSharma0045" target="_blank" rel="noopener">GitHub profile</a></div>
+</section>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const mail='sharmaakashkumar213@gmail.com',cb=document.getElementById('copy');
+cb.onclick=()=>navigator.clipboard.writeText(mail).then(()=>cb.textContent='Copy ho gaya').catch(()=>cb.textContent='Upar se select karke copy karein');
+(function(){
+const el=document.getElementById('stage'),skills=['SQL','Python','Excel','Power BI','JavaScript','HTML','CSS'];
+try{
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(45,1,.1,100);cam.position.z=8.2;
+const r=new THREE.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));el.appendChild(r.domElement);
+const g=new THREE.Group();scene.add(g);
+const core=new THREE.LineSegments(new THREE.WireframeGeometry(new THREE.IcosahedronGeometry(1.35,1)),new THREE.LineBasicMaterial({color:0xffb547}));g.add(core);
+const n=600,p=new Float32Array(n*3);
+for(let i=0;i<n;i++){const y=1-2*(i+.5)/n,q=Math.sqrt(1-y*y),a=i*2.39996;p.set([Math.cos(a)*q*2.5,y*2.5,Math.sin(a)*q*2.5],i*3);}
+const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(p,3));
+g.add(new THREE.Points(pg,new THREE.PointsMaterial({color:0x5ee0d0,size:.045})));
+const globe=p.slice(),bars=new Float32Array(n*3),wave=new Float32Array(n*3),h=[1.4,2.2,1.8,3,2.6,3.8];
+for(let i=0;i<n;i++){const b=i%6,k=Math.floor(i/6);bars.set([(b-2.5)*.75+(k%5-2)*.09,-1.9+(k/99)*h[b],(Math.floor(k/5)%4-1.5)*.12],i*3);
+wave.set([(i%30-14.5)*.17,0,(Math.floor(i/30)-9.5)*.2],i*3);}
+let shape=0;
+document.querySelectorAll('#shapes button').forEach(btn=>btn.onclick=()=>{shape=+btn.dataset.s;core.visible=shape===0;document.querySelectorAll('#shapes button').forEach(o=>o.setAttribute('aria-pressed',o===btn));});
+skills.forEach((s,i)=>{const c=document.createElement('canvas');c.width=512;c.height=128;const x=c.getContext('2d');
+x.fillStyle='#eef1fb';x.beginPath();x.rect(16,16,480,96);x.fill();x.fillStyle='#0b1020';x.font='800 58px system-ui';x.textAlign='center';x.textBaseline='middle';x.fillText(s,256,66);
+const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c)}));sp.scale.set(1.35,.34,1);
+const y=(1-2*(i+.5)/skills.length)*.85,q=Math.sqrt(1-y*y),a=i*2.39996;sp.position.set(Math.cos(a)*q*2.55,y*2.55,Math.sin(a)*q*2.55);g.add(sp);});
+const size=()=>{const w=el.clientWidth;r.setSize(w,w);};size();addEventListener('resize',size);
+let drag=false,px=0,py=0;const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+el.onpointerdown=e=>{drag=true;px=e.clientX;py=e.clientY;el.setPointerCapture(e.pointerId);};
+el.onpointerup=el.onpointercancel=()=>drag=false;
+el.onpointermove=e=>{if(!drag)return;g.rotation.y+=(e.clientX-px)*.008;g.rotation.x=Math.max(-.8,Math.min(.8,g.rotation.x+(e.clientY-py)*.008));px=e.clientX;py=e.clientY;};
+(function tick(){if(!drag&&!still){g.rotation.y+=.004;core.rotation.x+=.003;}const t=performance.now()/600,to=[globe,bars,wave][shape];
+for(let i=0;i<n*3;i++){let v=to[i];if(shape===2&&i%3===1&&!still)v=Math.sin(to[i-1]*1.8+t)*Math.cos(to[i+1]*1.5+t*.7)*.8;p[i]+=(v-p[i])*.07;}
+pg.attributes.position.needsUpdate=true;r.render(scene,cam);requestAnimationFrame(tick);})();
+}catch(e){el.className='chips';el.textContent='';skills.forEach(s=>{const t=document.createElement('span');t.textContent=s;el.appendChild(t);});}
+})();
+const Q={skills:["SELECT skill FROM akash;","SQL | Python | Excel | Power BI","JavaScript | HTML | CSS"],
+exp:["SELECT role, company FROM akash_experience;","Jr. Data Analyst    | JSpider (training)"],
+hire:["SELECT next_step FROM recruiter WHERE candidate = 'Akash';","Interview schedule karein :)","sharmaakashkumar213@gmail.com"]};
+let timer;document.querySelectorAll('#queries button').forEach(b=>b.onclick=()=>{clearInterval(timer);const [sql,...rows]=Q[b.dataset.q],o=document.getElementById('out');let i=0;
+timer=setInterval(()=>{o.textContent=sql.slice(0,++i);if(i>=sql.length){clearInterval(timer);o.textContent=sql+'\n\n'+rows.join('\n');}},18);});
+const D={Electronics:[[42000,21],[51000,25],[63000,30]],Grocery:[[30000,60],[33000,66],[36000,70]],Clothing:[[24000,30],[21000,27],[39000,45]],Furniture:[[18000,6],[27000,9],[24000,8]]};
+const rs=v=>'₹'+Math.round(v).toLocaleString('en-IN');
+function dash(m){const rows=Object.entries(D).map(([name,d])=>{const x=m?[d[m-1]]:d;return[name,x.reduce((t,v)=>t+v[0],0),x.reduce((t,v)=>t+v[1],0)];}).sort((a,b)=>b[1]-a[1]);
+const sales=rows.reduce((t,r)=>t+r[1],0),orders=rows.reduce((t,r)=>t+r[2],0),max=rows[0][1];
+k1.textContent=rs(sales);k2.textContent=orders;k3.textContent=rs(sales/orders);
+bars.innerHTML=rows.map(r=>`<div class="bar"><span>${r[0]}</span><div><i style="width:${r[1]/max*100}%"></i></div><span>${Math.round(r[1]/1000)}k</span></div>`).join('');
+sql.textContent='SELECT category, SUM(amount) AS sales\nFROM sample_sales\n'+(m?'WHERE month_no = '+m+'\n':'')+'GROUP BY category\nORDER BY sales DESC;';
+document.querySelectorAll('#filters button').forEach(b=>b.classList.toggle('main',+b.dataset.m===m));}
+const [k1,k2,k3,bars,sql]=['k1','k2','k3','bars','sql'].map(i=>document.getElementById(i));
+document.querySelectorAll('#filters button').forEach(b=>b.onclick=()=>dash(+b.dataset.m));dash(0);
+document.querySelectorAll('.card').forEach(c=>{c.onpointermove=e=>{if(e.pointerType!=='mouse')return;const b=c.getBoundingClientRect();c.style.transform=`perspective(700px) rotateY(${((e.clientX-b.left)/b.width-.5)*8}deg) rotateX(${(.5-(e.clientY-b.top)/b.height)*8}deg)`;};c.onpointerleave=()=>c.style.transform='';});
+</script>
+</body>
+</html>
